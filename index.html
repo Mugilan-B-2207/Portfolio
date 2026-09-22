@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mugilan B | AI & Data Science Engineer · Full Stack & UI/UX Developer</title>
+  <meta name="description" content="Portfolio of Mugilan B - AI & Data Science Graduate, Machine Learning Specialist, Full-Stack Developer, and IEEE Published Researcher. Experienced in Generative AI, Computer Vision, Flutter, and Cloud systems." />
+  <meta name="keywords" content="Mugilan B, AI Engineer, Machine Learning, Data Science, Full Stack Developer, Flutter, Generative AI, Computer Vision, Portfolio" />
+  <meta name="author" content="Mugilan B" />
+
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="Mugilan B | AI Engineer & Full Stack Developer" />
+  <meta property="og:description" content="Explore AI & ML Research, Real-Time Diffusion Virtual Try-On, SaaS Architectures, and Full Stack Projects by Mugilan B." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/mugilan_portrait.jpg" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="assets/icon.jpg" />
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark-theme">
+  <!-- Subtle Background Grid & Ambient Glows -->
+  <div class="ambient-glow glow-top"></div>
+  <div class="ambient-glow glow-bottom"></div>
+  <div class="grid-overlay"></div>
+
+  <!-- Header Navigation -->
+  <header class="site-header" id="header">
+    <div class="header-container">
+      <a href="#hero" class="brand-logo">
+        <img src="assets/icon.jpg" alt="Mugilan B Logo" class="brand-icon-img" width="34" height="34" />
+        <span class="brand-name">Mugilan<span class="brand-dot">.</span></span>
+      </a>
+
+      <!-- Removed 'Home' as requested, starting directly from About -->
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+          <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
+          <li class="nav-item"><a href="#experience" class="nav-link">Experience</a></li>
+          <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://drive.google.com/file/d/1ctEjoKWrFDOOMHseQ03duVYslHH9eiui/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+          <i class="fa-solid fa-file-pdf"></i>
+          <span>Resume</span>
+        </a>
+        <a href="https://github.com/Mugilan-B-2207" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub Profile">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="https://linkedin.com/in/bmugilan" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn Profile">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <!-- Light / Dark Theme Toggle Button with Moon/Sun -->
+        <button class="icon-btn theme-toggle-btn" id="themeToggle" aria-label="Toggle Light and Dark Mode" title="Toggle Theme">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-container">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            <span>Available for Top AI & Full-Stack Roles</span>
+          </div>
+          <p class="hero-greeting">Hello, I'm Mugilan,</p>
+          <h1 class="hero-title">
+            AI Engineer <span class="gradient-text">& Full Stack</span> Developer
+          </h1>
+          <p class="hero-description">
+            B.Tech AI & Data Science Graduate specializing in Generative AI, Computer Vision, and scalable cloud systems. Experienced in shipping production SaaS solutions, building diffusion-based real-time models (<a href="https://www.atlantis-press.com/proceedings/icisdiksa-26/126020272" target="_blank" rel="noopener noreferrer" class="text-link">IEEE Published</a>), and architecting cross-platform apps with seamless UX.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#contact" class="btn btn-primary">
+              <span>Contact Me</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#projects" class="btn btn-secondary">
+              <i class="fa-solid fa-cube"></i>
+              <span>View Projects</span>
+            </a>
+          </div>
+
+          <div class="hero-stats-row">
+            <div class="stat-pill">
+              <span class="stat-number">8.49</span>
+              <span class="stat-label">B.Tech CGPA</span>
+            </div>
+            <a href="https://www.atlantis-press.com/proceedings/icisdiksa-26/126020272" target="_blank" rel="noopener noreferrer" class="stat-pill stat-link" title="View Published IEEE Paper">
+              <span class="stat-number">IEEE <i class="fa-solid fa-arrow-up-right-from-square stat-icon"></i></span>
+              <span class="stat-label">Published Author</span>
+            </a>
+            <div class="stat-pill">
+              <span class="stat-number">97.2%</span>
+              <span class="stat-label">Vision Accuracy</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="portrait-card">
+            <div class="portrait-frame">
+              <img src="assets/mugilan_portrait.jpg" alt="Mugilan B - AI & Full Stack Developer" class="portrait-img" id="heroPortraitImg" />
+              <div class="portrait-overlay"></div>
+            </div>
+            <div class="floating-badge badge-top">
+              <i class="fa-solid fa-brain"></i>
+              <div>
+                <span class="badge-title">AI & Deep Learning</span>
+                <span class="badge-subtitle">ResNet & Diffusion</span>
+              </div>
+            </div>
+            <div class="floating-badge badge-bottom">
+              <i class="fa-solid fa-code"></i>
+              <div>
+                <span class="badge-title">Full-Stack & Mobile</span>
+                <span class="badge-subtitle">Flutter, REST & Cloud</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION (Title first letter capitalized) -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">About <span class="title-rule"></span></h2>
+          <p class="section-subtitle">
+            Crafting intelligent algorithms, intuitive human experiences, and high-performance digital architectures.
+          </p>
+        </div>
+
+        <!-- Experience Metric Columns -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-icon-box"><i class="fa-solid fa-laptop-code"></i></div>
+            <h3 class="metric-title">Front-End & Mobile</h3>
+            <p class="metric-highlight">Flutter, Web & UI/UX</p>
+            <p class="metric-desc">Architecting modular component systems, spec-driven interfaces, and responsive cross-platform apps.</p>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon-box"><i class="fa-brands fa-python"></i></div>
+            <h3 class="metric-title">Python & Data Science</h3>
+            <p class="metric-highlight">End-to-End Pipelines</p>
+            <p class="metric-desc">Feature engineering, data preprocessing, high-throughput REST APIs, and automated test suites.</p>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon-box"><i class="fa-solid fa-network-wired"></i></div>
+            <h3 class="metric-title">Machine Learning & CV</h3>
+            <p class="metric-highlight">Research & Real-Time AI</p>
+            <p class="metric-desc">Generative diffusion models, OTTDiffusion integrations, PyTorch, ResNet transfer learning, and model optimization.</p>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text-column">
+            <h3 class="subsection-title">Academic & Technical Background</h3>
+            <p class="paragraph">
+              I am an <strong>AI & Data Science graduate</strong> from B.S. Abdur Rahman Crescent Institute of Science and Technology, Chennai (Class of 2026, CGPA: 8.49). With hands-on experience ranging from international AI engineering contracts in Singapore to production SaaS backend and Flutter development at SivionX, I bridge the gap between heavy AI models and delightful user-facing products.
+            </p>
+            <p class="paragraph">
+              My research on <em>"Real-Time Virtual Try-On System Using Diffusion-Based Generative Models"</em> was accepted and published at the prestigious <strong>IEEE International Conference (ICISDIKSA-2026)</strong>.
+            </p>
+
+            <a href="https://www.atlantis-press.com/proceedings/icisdiksa-26/126020272" target="_blank" rel="noopener noreferrer" class="publication-link-card">
+              <div class="pub-icon"><i class="fa-solid fa-book-open"></i></div>
+              <div class="pub-info">
+                <span class="pub-tag">IEEE Conference Proceedings (ICISDIKSA-2026)</span>
+                <h4 class="pub-title">"Real-Time Virtual Try-On System Using Diffusion-Based Generative Models for Fashion E-Commerce"</h4>
+                <span class="pub-btn-text">Read Published Paper <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+              </div>
+            </a>
+
+            <div class="education-card">
+              <div class="edu-badge"><i class="fa-solid fa-graduation-cap"></i></div>
+              <div class="edu-details">
+                <h4>B.Tech in Artificial Intelligence and Data Science</h4>
+                <p class="edu-institute">B.S. Abdur Rahman Crescent Institute of Science and Technology, Chennai</p>
+                <div class="edu-meta">
+                  <span><i class="fa-regular fa-calendar"></i> 2022 – 2026</span>
+                  <span class="cgpa-tag">CGPA: 8.49 / 10.0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skills Showcase Matrix -->
+          <div class="skills-column">
+            <h3 class="subsection-title">Core Competencies</h3>
+            
+            <div class="skill-category">
+              <div class="category-header">
+                <i class="fa-solid fa-microchip"></i>
+                <span>Machine Learning & Generative AI</span>
+              </div>
+              <div class="skill-tags">
+                <span class="skill-tag">PyTorch</span>
+                <span class="skill-tag">TensorFlow</span>
+                <span class="skill-tag">Scikit-learn</span>
+                <span class="skill-tag">Diffusion Models</span>
+                <span class="skill-tag">Hugging Face</span>
+                <span class="skill-tag">Computer Vision (OpenCV)</span>
+                <span class="skill-tag">ResNet50 Transfer Learning</span>
+                <span class="skill-tag">KNN & Regression</span>
+              </div>
+            </div>
+
+            <div class="skill-category">
+              <div class="category-header">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Development & Architecture</span>
+              </div>
+              <div class="skill-tags">
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">Flutter & Dart</span>
+                <span class="skill-tag">JavaScript / HTML5 / CSS3</span>
+                <span class="skill-tag">SQL & Data Modeling</span>
+                <span class="skill-tag">REST APIs & Dio</span>
+                <span class="skill-tag">Riverpod & GoRouter</span>
+                <span class="skill-tag">AWS Cognito</span>
+                <span class="skill-tag">OpenSpec</span>
+              </div>
+            </div>
+
+            <div class="skill-category">
+              <div class="category-header">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>Design, Testing & Methodologies</span>
+              </div>
+              <div class="skill-tags">
+                <span class="skill-tag">Figma & Adobe XD</span>
+                <span class="skill-tag">UI/UX Design</span>
+                <span class="skill-tag">Playwright Automation</span>
+                <span class="skill-tag">Robot Framework</span>
+                <span class="skill-tag">Agile Development</span>
+                <span class="skill-tag">A/B Testing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION (Title first letter capitalized: Projects) -->
+    <section class="section projects-section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Projects <span class="title-rule"></span></h2>
+          <p class="section-subtitle">
+            Featured applications, enterprise systems, and research-backed AI models designed for high performance and impact.
+          </p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="project-filters">
+          <button class="filter-btn active" data-filter="all">All Projects</button>
+          <button class="filter-btn" data-filter="ai-gen">Generative AI & CV</button>
+          <button class="filter-btn" data-filter="saas-web">Enterprise & Web</button>
+          <button class="filter-btn" data-filter="ml-research">ML Research</button>
+        </div>
+
+        <div class="projects-grid">
+          
+          <!-- Project 1: AuraFit VTON -->
+          <article class="project-card featured-project" data-category="ai-gen ml-research">
+            <div class="project-media">
+              <img src="assets/aurafit_preview.jpg" alt="AuraFit Virtual Try-On AI" class="project-img" />
+              <div class="project-badge-top">
+                <i class="fa-solid fa-award"></i> IEEE Published 2026
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-meta-top">
+                <span class="project-domain">Generative AI · Computer Vision</span>
+                <span class="project-status live-status"><span class="dot"></span> Live Application</span>
+              </div>
+              <h3 class="project-name">Real-Time Virtual Try-On (AuraFit / VTON)</h3>
+              <p class="project-description">
+                AI-based diffusion pipeline allowing users to visualize garments seamlessly on custom human poses. Powered by OTTDiffusion from Hugging Face with dual-mode CPU and CUDA/GPU pipeline optimization, published at IEEE ICISDIKSA-2026.
+              </p>
+              <div class="tech-stack-list">
+                <span>Diffusion Models</span>
+                <span>PyTorch</span>
+                <span>Hugging Face</span>
+                <span>CUDA/GPU</span>
+                <span>Web Studio</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://aurafit-phi.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Website
+                </a>
+                <a href="https://github.com/Mugilan-B-2207/VTON" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                  <i class="fa-brands fa-github"></i> Source Code
+                </a>
+                <a href="https://www.atlantis-press.com/proceedings/icisdiksa-26/126020272" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" title="View Published IEEE Paper">
+                  <i class="fa-solid fa-scroll"></i> IEEE Paper
+                </a>
+                <a href="https://drive.google.com/drive/folders/1wWcZCoJnQxDLUptydLU5CVHhfdvvYb5d?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" title="Watch Demo Video">
+                  <i class="fa-solid fa-play"></i> Demo Video
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: WGT Singapore Platform -->
+          <article class="project-card" data-category="saas-web">
+            <div class="project-media">
+              <img src="assets/wgt_preview.jpg" alt="WGT Singapore Corporate Platform" class="project-img" />
+            </div>
+            <div class="project-info">
+              <div class="project-meta-top">
+                <span class="project-domain">Corporate Web · Singapore Client</span>
+                <span class="project-status"><i class="fa-solid fa-globe"></i> Enterprise</span>
+              </div>
+              <h3 class="project-name">WGT Corporate Platform (Singapore)</h3>
+              <p class="project-description">
+                Engineered a comprehensive web solution for Singapore-based enterprise WGT. Focused on high-speed page loads, responsive architecture, international accessibility standards, and intuitive client service discovery.
+              </p>
+              <div class="tech-stack-list">
+                <span>HTML5 / CSS3</span>
+                <span>JavaScript</span>
+                <span>UI/UX Architecture</span>
+                <span>Performance Optimization</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/Mugilan-B-2207/WGT" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  <i class="fa-brands fa-github"></i> Repository
+                </a>
+                <button class="btn btn-outline btn-sm" onclick="openProjectModal('wgt')">
+                  <i class="fa-solid fa-circle-info"></i> Project Details
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: SivionX Cloud Platform -->
+          <article class="project-card" data-category="saas-web">
+            <div class="project-media">
+              <img src="assets/sivionx_preview.jpg" alt="SivionX SaaS Platform" class="project-img" />
+              <div class="project-badge-top confidential-badge">
+                <i class="fa-solid fa-shield-halved"></i> Active SaaS Deployment
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-meta-top">
+                <span class="project-domain">Backend & Mobile · SaaS Architecture</span>
+                <span class="project-status live-status"><span class="dot"></span> SivionX Live</span>
+              </div>
+              <h3 class="project-name">SivionX SaaS Cloud Platform</h3>
+              <p class="project-description">
+                Core backend engineering and Flutter application architecture for SivionX's upcoming flagship SaaS product. Implemented OpenSpec spec-driven development, AWS Cognito auth, automated Playwright/Robot testing, and resilient API handling.
+              </p>
+              <div class="tech-stack-list">
+                <span>Flutter / Dart</span>
+                <span>REST APIs</span>
+                <span>AWS Cognito</span>
+                <span>Playwright</span>
+                <span>OpenSpec</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://sivionx.in/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Visit SivionX
+                </a>
+                <span class="tag-confidential"><i class="fa-solid fa-lock"></i> Code Confidential</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: Emotion & Facial Vision Suite (With high-res UI image) -->
+          <article class="project-card" data-category="ai-gen ml-research">
+            <div class="project-media">
+              <img src="assets/vision_preview.jpg" alt="Gender, Age and Emotion Detection Vision Suite" class="project-img" />
+              <div class="project-badge-top">
+                <i class="fa-solid fa-chart-line"></i> 97.2% Accuracy
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-meta-top">
+                <span class="project-domain">Deep Learning · Computer Vision</span>
+                <span class="project-status"><i class="fa-solid fa-microchip"></i> ResNet50</span>
+              </div>
+              <h3 class="project-name">Gender, Age & Emotion Recognition System</h3>
+              <p class="project-description">
+                Multi-task deep learning model using ResNet50 transfer learning. Preprocessed and augmented large facial datasets to achieve 97.2% gender detection, 84.6% age bracket prediction, and 81.4% emotion classification.
+              </p>
+              <div class="tech-stack-list">
+                <span>ResNet50</span>
+                <span>TensorFlow / Keras</span>
+                <span>OpenCV</span>
+                <span>Data Augmentation</span>
+              </div>
+              <div class="project-actions">
+                <button class="btn btn-outline btn-sm" onclick="openProjectModal('vision')">
+                  <i class="fa-solid fa-sliders"></i> View Architecture
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 5: API Security Assessment (With high-res UI image) -->
+          <article class="project-card" data-category="ml-research">
+            <div class="project-media">
+              <img src="assets/security_preview.jpg" alt="API Security Assessment using Machine Learning" class="project-img" />
+              <div class="project-badge-top">
+                <i class="fa-solid fa-shield-virus"></i> Security AI
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-meta-top">
+                <span class="project-domain">Cybersecurity · Machine Learning</span>
+                <span class="project-status"><i class="fa-solid fa-brain"></i> KNN Classifier</span>
+              </div>
+              <h3 class="project-name">API Security Vulnerability Assessment</h3>
+              <p class="project-description">
+                Trained K-Nearest Neighbors (KNN) algorithms to analyze API authentication schemes, encryption methods, and token payloads to predict potential security vulnerabilities and recommend architectural safeguards.
+              </p>
+              <div class="tech-stack-list">
+                <span>Scikit-learn</span>
+                <span>Python</span>
+                <span>Feature Engineering</span>
+                <span>KNN Algorithm</span>
+              </div>
+              <div class="project-actions">
+                <button class="btn btn-outline btn-sm" onclick="openProjectModal('security')">
+                  <i class="fa-solid fa-circle-nodes"></i> Model Details
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFESSIONAL EXPERIENCE & LEADERSHIP SECTION (Title first letter capitalized: Experience) -->
+    <section class="section experience-section" id="experience">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Experience <span class="title-rule"></span></h2>
+          <p class="section-subtitle">
+            Proven track record in agile engineering teams, international contracts, and organizational leadership.
+          </p>
+        </div>
+
+        <div class="experience-timeline">
+          
+          <!-- Experience 1 -->
+          <div class="timeline-card">
+            <div class="timeline-indicator">
+              <div class="timeline-dot current"></div>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="role-title">Software Developer</h3>
+                  <h4 class="company-name">SivionX Technologies</h4>
+                </div>
+                <div class="timeline-badge current-badge">
+                  <i class="fa-regular fa-calendar-check"></i> Jul 2026 – Present
+                </div>
+              </div>
+              <ul class="timeline-bullets">
+                <li>Developed full-stack Flutter mobile application modules with Dart, Riverpod state management, Dio HTTP client, GoRouter navigation, and AWS Cognito authentication.</li>
+                <li>Architected automated Playwright and Robot Framework test suites for comprehensive REST API regression and functional reliability.</li>
+                <li>Adopted OpenSpec-based spec-driven development across web integration, auth workflows, and responsive clients.</li>
+              </ul>
+              <div class="timeline-tags">
+                <span>Flutter</span>
+                <span>Dart</span>
+                <span>AWS Cognito</span>
+                <span>Playwright</span>
+                <span>Robot Framework</span>
+                <span>REST APIs</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experience 2 -->
+          <div class="timeline-card">
+            <div class="timeline-indicator">
+              <div class="timeline-dot"></div>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="role-title">AI Engineer & Web Developer</h3>
+                  <h4 class="company-name">Vikas Solutions <span class="location-tag">(Singapore, Remote)</span></h4>
+                </div>
+                <div class="timeline-badge">
+                  <i class="fa-regular fa-calendar"></i> Apr 2026 – Jun 2026
+                </div>
+              </div>
+              <ul class="timeline-bullets">
+                <li>Developed and integrated AI-powered automation solutions to streamline operational workflows and enhance system functionality.</li>
+                <li>Engineered responsive, accessible, and high-performance web applications focused on clean user experience.</li>
+                <li>Collaborated with cross-functional global teams to translate complex business specs into scalable technical implementations.</li>
+              </ul>
+              <div class="timeline-tags">
+                <span>AI Automation</span>
+                <span>Web Engineering</span>
+                <span>Workflow Optimization</span>
+                <span>Global Remote</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experience 3 -->
+          <div class="timeline-card">
+            <div class="timeline-indicator">
+              <div class="timeline-dot"></div>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="role-title">UX Engineer</h3>
+                  <h4 class="company-name">HeroCore LLC <span class="location-tag">(USA, Remote)</span></h4>
+                </div>
+                <div class="timeline-badge">
+                  <i class="fa-regular fa-calendar"></i> Jan 2025 – Jul 2025
+                </div>
+              </div>
+              <ul class="timeline-bullets">
+                <li>Designed user-centered booking workflows using empirical data analysis, <strong>improving booking efficiency by 20%</strong>.</li>
+                <li>Conducted usability testing, wireframing, and A/B split testing to optimize key user interaction metrics.</li>
+                <li>Partnered directly with engineering in fast-paced Agile sprint cycles to deliver rapid UX improvements.</li>
+              </ul>
+              <div class="timeline-tags">
+                <span>UX Engineering</span>
+                <span>Data-Driven Design</span>
+                <span>A/B Testing</span>
+                <span>+20% Efficiency</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Leadership & Impact -->
+          <div class="timeline-card leadership-card">
+            <div class="timeline-indicator">
+              <div class="timeline-dot leadership-dot"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="role-title">Leadership & Strategic Impact</h3>
+                  <h4 class="company-name">Crescent Innovation & Startup Club & Placement Cell</h4>
+                </div>
+                <div class="timeline-badge">
+                  <i class="fa-solid fa-users"></i> 2023 – 2026
+                </div>
+              </div>
+              <div class="leadership-grid">
+                <div class="lead-item">
+                  <span class="lead-role">Placement Coordinator (Aug 2025 – Present)</span>
+                  <p>Coordinating campus recruitment drives, bridging communication between tier-1 recruiters and students.</p>
+                </div>
+                <div class="lead-item">
+                  <span class="lead-role">Finance & Sponsorship Coordinator (Jul 2023 – May 2026)</span>
+                  <p>Managed <strong>3.2 Lakh INR</strong> budget for the university’s premier entrepreneurial festival and closed key partnerships.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION (Title first letter capitalized: Contact Me) -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Contact Me <span class="title-rule"></span></h2>
+          <p class="section-subtitle">
+            I would love to hear about your project and how I can help. Please fill in the form, and I’ll get back to you as soon as possible.
+          </p>
+        </div>
+
+        <div class="contact-wrapper">
+          <div class="contact-card">
+            <form id="portfolioContactForm" class="contact-form" novalidate>
+              <div class="form-group">
+                <label for="contactName" class="form-label">NAME</label>
+                <input type="text" id="contactName" name="name" class="form-input" placeholder="Your full name" required />
+                <span class="form-error" id="nameError">Please enter your name</span>
+              </div>
+
+              <div class="form-group">
+                <label for="contactEmail" class="form-label">EMAIL</label>
+                <input type="email" id="contactEmail" name="email" class="form-input" placeholder="name@company.com" required />
+                <span class="form-error" id="emailError">Please enter a valid email address</span>
+              </div>
+
+              <div class="form-group">
+                <label for="contactSubject" class="form-label">SUBJECT / INQUIRY TYPE</label>
+                <select id="contactSubject" name="subject" class="form-input select-input">
+                  <option value="AI / Full-Stack Job Opportunity">Job Opportunity (AI / Full-Stack / Software Dev)</option>
+                  <option value="Generative AI / Research Collaboration">Generative AI / Research Collaboration</option>
+                  <option value="Enterprise Web / Mobile Project">Enterprise Web / Mobile Project</option>
+                  <option value="Consulting / Freelance Inquiry">Consulting / Freelance</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="contactMessage" class="form-label">MESSAGE</label>
+                <textarea id="contactMessage" name="message" rows="5" class="form-input textarea-input" placeholder="Tell me about your project, timeline, or opportunity..." required></textarea>
+                <span class="form-error" id="messageError">Please enter a message</span>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" id="submitBtn" class="btn btn-send-message">
+                  <span class="btn-text">S E N D &nbsp; M E S S A G E</span>
+                  <span class="btn-loader" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i> Sending...</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SUCCESS MODAL (Exact requested text & structure) -->
+  <div class="modal-overlay" id="successModal" aria-hidden="true" role="dialog">
+    <div class="modal-card success-card">
+      <button class="modal-close-btn" id="closeSuccessModal" aria-label="Close dialog">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="success-icon-wrapper">
+        <div class="success-check"><i class="fa-solid fa-check"></i></div>
+      </div>
+
+      <h3 class="success-headline">Message Received!</h3>
+
+      <div class="urgent-connect-box">
+        <p class="urgent-text">
+          if its an urgent query You can contact me at
+        </p>
+
+        <div class="app-picker-actions">
+          <!-- Connects directly to Phone dialer / app picker -->
+          <a href="tel:+919363374844" class="app-picker-btn phone-picker-btn" id="phoneAppPickerBtn">
+            <div class="picker-icon"><i class="fa-solid fa-phone"></i></div>
+            <div class="picker-info">
+              <span class="picker-label">DIRECT CALL / APP PICKER</span>
+              <span class="picker-val">+91 93633 74844</span>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square picker-arrow"></i>
+          </a>
+
+          <!-- Connects directly to Email client / app picker -->
+          <a href="mailto:mugilanbara161@gmail.com" class="app-picker-btn mail-picker-btn" id="mailAppPickerBtn">
+            <div class="picker-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div class="picker-info">
+              <span class="picker-label">MAIL CLIENT / APP PICKER</span>
+              <span class="picker-val">mugilanbara161@gmail.com</span>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square picker-arrow"></i>
+          </a>
+        </div>
+      </div>
+
+      <button class="btn btn-secondary btn-full" id="dismissSuccessBtn">
+        Back to Portfolio
+      </button>
+    </div>
+  </div>
+
+  <!-- PROJECT DETAILS MODAL -->
+  <div class="modal-overlay" id="projectDetailModal" aria-hidden="true" role="dialog">
+    <div class="modal-card project-detail-card">
+      <button class="modal-close-btn" id="closeDetailModal" aria-label="Close dialog">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="projectDetailContent">
+        <!-- Dynamically injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <span class="brand-text">Mugilan B</span>
+        <span class="footer-role">AI Engineer & Full Stack Developer</span>
+      </div>
+
+      <div class="footer-socials">
+        <a href="https://github.com/Mugilan-B-2207" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="https://linkedin.com/in/bmugilan" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+        <a href="mailto:mugilanbara161@gmail.com" class="footer-icon-link" aria-label="Email">
+          <i class="fa-regular fa-envelope"></i>
+        </a>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Mugilan B. Designed & engineered for top-tier engineering impact.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
