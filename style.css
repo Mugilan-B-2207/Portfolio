@@ -205,13 +205,13 @@ a {
 
 /* Section Title with Horizontal Rule (Reference UI Key Element) */
 .section {
-  padding: 7rem 0;
+  padding: 4.75rem 0;
   position: relative;
   z-index: 1;
 }
 
 .section-header {
-  margin-bottom: 3.5rem;
+  margin-bottom: 2.5rem;
 }
 
 .section-title {
@@ -474,18 +474,18 @@ body.light-theme .theme-toggle-btn {
 
 /* ---------------- HERO SECTION ---------------- */
 .hero-section {
-  padding-top: 10.5rem;
-  padding-bottom: 6rem;
-  min-height: 90vh;
+  padding-top: 7.25rem;
+  padding-bottom: 3.25rem;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .hero-container {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1.2fr 0.8fr;
   align-items: center;
-  gap: 4rem;
+  gap: 3rem;
 }
 
 .hero-badge {
@@ -579,14 +579,14 @@ body.light-theme .theme-toggle-btn {
 
 /* Impact Strip */
 .impact-strip {
-  margin-top: 3.5rem;
+  margin-top: 2.75rem;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 1rem;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: 1.35rem 1.5rem;
+  padding: 1.25rem 1.5rem;
   box-shadow: var(--shadow-sm);
 }
 
@@ -692,8 +692,12 @@ body.light-theme .theme-toggle-btn {
 .portrait-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 65%, rgba(12, 13, 18, 0.6) 100%);
+  background: linear-gradient(180deg, transparent 65%, rgba(12, 13, 18, 0.55) 100%);
   pointer-events: none;
+}
+
+body.light-theme .portrait-overlay {
+  background: linear-gradient(180deg, transparent 72%, rgba(15, 23, 42, 0.22) 100%);
 }
 
 .floating-badge {
@@ -736,13 +740,13 @@ body.light-theme .theme-toggle-btn {
 }
 
 .badge-top {
-  top: -20px;
-  right: -20px;
+  top: -14px;
+  right: -14px;
 }
 
 .badge-bottom {
-  bottom: -20px;
-  left: -20px;
+  bottom: -14px;
+  left: -14px;
 }
 
 /* ---------------- ABOUT SECTION ---------------- */

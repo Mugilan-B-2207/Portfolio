@@ -12,11 +12,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const themeIcon = document.getElementById('themeIcon');
 
   const getPreferredTheme = () => {
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) return savedTheme;
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
-      ? 'light'
-      : 'dark';
+    const savedTheme = localStorage.getItem('portfolio_theme');
+    return savedTheme || 'light';
   };
 
   const applyTheme = (theme) => {
@@ -34,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
       themeMeta.setAttribute('content', isLight ? '#f8fafc' : '#0c0d12');
     }
 
-    localStorage.setItem('theme', theme);
+    localStorage.setItem('portfolio_theme', theme);
   };
 
   applyTheme(getPreferredTheme());
