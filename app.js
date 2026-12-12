@@ -13,60 +13,67 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const getPreferredTheme = () => {
     const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) {
-      return savedTheme;
-    }
+    if (savedTheme) return savedTheme;
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
       ? 'light'
       : 'dark';
   };
 
   const applyTheme = (theme) => {
-    if (theme === 'light') {
-      document.body.classList.remove('dark-theme');
-      document.body.classList.add('light-theme');
-      if (themeIcon) {
-        themeIcon.classList.remove('fa-moon');
-        themeIcon.classList.add('fa-sun');
-      }
-    } else {
-      document.body.classList.remove('light-theme');
-      document.body.classList.add('dark-theme');
-      if (themeIcon) {
-        themeIcon.classList.remove('fa-sun');
-        themeIcon.classList.add('fa-moon');
-      }
+    const isLight = theme === 'light';
+    document.body.classList.toggle('light-theme', isLight);
+    document.body.classList.toggle('dark-theme', !isLight);
+
+    if (themeIcon) {
+      themeIcon.classList.toggle('fa-sun', isLight);
+      themeIcon.classList.toggle('fa-moon', !isLight);
     }
+
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', isLight ? '#f8fafc' : '#0c0d12');
+    }
+
     localStorage.setItem('theme', theme);
   };
 
-  // Initial theme application
-  const currentTheme = getPreferredTheme();
-  applyTheme(currentTheme);
+  applyTheme(getPreferredTheme());
 
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
-      const activeTheme = document.body.classList.contains('light-theme') ? 'dark' : 'light';
-      applyTheme(activeTheme);
+      const nextTheme = document.body.classList.contains('light-theme') ? 'dark' : 'light';
+      applyTheme(nextTheme);
     });
   }
 
-  // ---------------- 2. Sticky Navigation & Scroll Spy ----------------
+  // ---------------- 2. Sticky Nav, Scroll Progress, Back-to-Top & Scroll Spy ----------------
   const header = document.getElementById('header');
   const navLinks = document.querySelectorAll('.nav-link');
   const sections = document.querySelectorAll('section[id]');
   const mobileToggle = document.getElementById('mobileToggle');
   const navMenu = document.getElementById('navMenu');
+  const scrollProgress = document.getElementById('scrollProgress');
+  const backToTopBtn = document.getElementById('backToTop');
 
   const handleScroll = () => {
-    if (window.scrollY > 50) {
-      header.classList.add('scrolled');
-    } else {
-      header.classList.remove('scrolled');
+    const scrollY = window.scrollY;
+
+    if (header) {
+      header.classList.toggle('scrolled', scrollY > 50);
+    }
+
+    if (scrollProgress) {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(100, (scrollY / docHeight) * 100) : 0;
+      scrollProgress.style.width = `${progress}%`;
+    }
+
+    if (backToTopBtn) {
+      backToTopBtn.classList.toggle('visible', scrollY > 500);
     }
 
     let current = '';
-    const scrollPosition = window.scrollY + 180;
+    const scrollPosition = scrollY + 180;
 
     sections.forEach(section => {
       const sectionTop = section.offsetTop;
@@ -77,59 +84,133 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     navLinks.forEach(link => {
-      link.classList.remove('active');
-      const href = link.getAttribute('href');
-      if (href === `#${current}`) {
-        link.classList.add('active');
-      }
+      const isActive = link.getAttribute('href') === `#${current}`;
+      link.classList.toggle('active', isActive);
     });
   };
 
-  window.addEventListener('scroll', handleScroll);
+  window.addEventListener('scroll', handleScroll, { passive: true });
   handleScroll();
 
-  // Mobile Menu Toggle
-  if (mobileToggle && navMenu) {
-    mobileToggle.addEventListener('click', () => {
-      navMenu.classList.toggle('open');
-    });
-
-    navLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        navMenu.classList.remove('open');
-      });
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
 
-  // ---------------- 3. Project Filtering ----------------
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const projectCards = document.querySelectorAll('.project-card');
+  if (mobileToggle && navMenu) {
+    const setMenuOpen = (isOpen) => {
+      navMenu.classList.toggle('open', isOpen);
+      mobileToggle.setAttribute('aria-expanded', String(isOpen));
+    };
 
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+    mobileToggle.addEventListener('click', () => {
+      setMenuOpen(!navMenu.classList.contains('open'));
+    });
 
-      const filter = btn.getAttribute('data-filter');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+  }
 
-      projectCards.forEach(card => {
-        if (filter === 'all') {
-          card.style.display = 'flex';
-          card.style.animation = 'fadeIn 0.35s ease forwards';
-        } else {
-          const categories = card.getAttribute('data-category') || '';
-          if (categories.includes(filter)) {
-            card.style.display = 'flex';
-            card.style.animation = 'fadeIn 0.35s ease forwards';
-          } else {
-            card.style.display = 'none';
+  // ---------------- 3. Scroll Reveal Animations ----------------
+  const revealElements = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
           }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+    );
+    revealElements.forEach(el => revealObserver.observe(el));
+  } else {
+    revealElements.forEach(el => el.classList.add('revealed'));
+  }
+
+  // ---------------- 4. Skill Domain Filtering ----------------
+  const skillFilterBtns = document.querySelectorAll('.skill-filter-btn');
+  const skillCards = document.querySelectorAll('.skill-category[data-skill-group]');
+
+  skillFilterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      skillFilterBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+
+      const group = btn.getAttribute('data-skill-filter');
+      skillCards.forEach(card => {
+        const matches = group === 'all' || card.getAttribute('data-skill-group') === group;
+        card.style.display = matches ? '' : 'none';
+        if (matches) {
+          card.style.animation = 'fadeIn 0.3s ease forwards';
         }
       });
     });
   });
 
-  // ---------------- 4. Contact Form Submission & Google Sheet Sync ----------------
+  // ---------------- 5. Project Filtering ----------------
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projectCards = document.querySelectorAll('.project-card');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+
+      const filter = btn.getAttribute('data-filter');
+
+      projectCards.forEach(card => {
+        const categories = card.getAttribute('data-category') || '';
+        const shouldShow = filter === 'all' || categories.includes(filter);
+        // Clearing inline display preserves CSS flex or featured 2-column grid layout
+        card.style.display = shouldShow ? '' : 'none';
+        if (shouldShow) {
+          card.style.animation = 'fadeIn 0.35s ease forwards';
+        }
+      });
+    });
+  });
+
+  // ---------------- 6. Copy-to-Clipboard & Toast Notification ----------------
+  const toastNotice = document.getElementById('toastNotice');
+  let toastTimer = null;
+
+  const showToast = (message) => {
+    if (!toastNotice) return;
+    toastNotice.textContent = message;
+    toastNotice.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastNotice.classList.remove('show');
+    }, 2400);
+  };
+
+  document.querySelectorAll('.copy-btn[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const value = btn.getAttribute('data-copy');
+      if (!value) return;
+      try {
+        await navigator.clipboard.writeText(value);
+        showToast(`Copied "${value}" to clipboard`);
+      } catch (err) {
+        showToast(`Copy value: ${value}`);
+      }
+    });
+  });
+
+  // ---------------- 7. Contact Form Submission & Google Sheet Sync ----------------
   const contactForm = document.getElementById('portfolioContactForm');
   const submitBtn = document.getElementById('submitBtn');
   const btnText = submitBtn ? submitBtn.querySelector('.btn-text') : null;
@@ -152,18 +233,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const setGroupError = (input, isValid) => {
     const parent = input.closest('.form-group');
-    if (!isValid) {
-      parent.classList.add('has-error');
-    } else {
-      parent.classList.remove('has-error');
-    }
+    if (!parent) return;
+    parent.classList.toggle('has-error', !isValid);
   };
 
   [nameInput, emailInput, messageInput].forEach(input => {
     if (input) {
-      input.addEventListener('input', () => {
-        setGroupError(input, true);
-      });
+      input.addEventListener('input', () => setGroupError(input, true));
     }
   });
 
@@ -190,37 +266,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (!isValid) return;
 
-      // Show Sending State
       if (btnText && btnLoader) {
         btnText.style.display = 'none';
         btnLoader.style.display = 'inline-flex';
       }
       submitBtn.disabled = true;
 
-      // Google Sheet Integration Endpoint
       const endpoint = GOOGLE_SHEETS_SCRIPT_URL || window.GOOGLE_SHEETS_SCRIPT_URL || '';
 
       const formDataPayload = {
         timestamp: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
         name: nameInput.value.trim(),
         email: emailInput.value.trim(),
-        subject: document.getElementById('contactSubject') ? document.getElementById('contactSubject').value : 'General Inquiry',
+        subject: document.getElementById('contactSubject')
+          ? document.getElementById('contactSubject').value
+          : 'General Inquiry',
         message: messageInput.value.trim()
       };
 
-      // Dispatch to Google Sheet (using universal dual-dispatch: hidden iframe + fetch keepalive)
       if (endpoint) {
         sendToGoogleSheet(endpoint, formDataPayload);
       }
 
-      // Also store locally in localStorage for backup
       try {
         const savedSubmissions = JSON.parse(localStorage.getItem('portfolio_submissions') || '[]');
         savedSubmissions.push(formDataPayload);
         localStorage.setItem('portfolio_submissions', JSON.stringify(savedSubmissions));
-      } catch (e) { }
+      } catch (err) {}
 
-      // Complete submission animation & trigger success modal
       setTimeout(() => {
         if (btnText && btnLoader) {
           btnText.style.display = 'inline';
@@ -228,14 +301,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         submitBtn.disabled = false;
         contactForm.reset();
-
-        // Trigger Success Modal
         openModal(successModal);
       }, 500);
     });
   }
 
-  // Explicit App Picker triggers
   const phoneAppPickerBtn = document.getElementById('phoneAppPickerBtn');
   const mailAppPickerBtn = document.getElementById('mailAppPickerBtn');
 
@@ -253,11 +323,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Universal Google Sheet Dispatcher (Supports file://, http://, and https://)
   function sendToGoogleSheet(endpoint, data) {
     if (!endpoint) return;
 
-    // Method A: Hidden Iframe + Form (Guaranteed delivery regardless of CORS or file:// origin)
     try {
       let iframe = document.getElementById('gscript_target_iframe');
       if (!iframe) {
@@ -287,14 +355,11 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.appendChild(form);
       form.submit();
 
-      setTimeout(() => {
-        form.remove();
-      }, 2000);
-    } catch (e) {
-      console.log('Iframe dispatch notice:', e);
+      setTimeout(() => form.remove(), 2000);
+    } catch (err) {
+      console.log('Iframe dispatch notice:', err);
     }
 
-    // Method B: Keepalive Fetch
     try {
       const params = new URLSearchParams();
       for (const key in data) {
@@ -307,10 +372,10 @@ document.addEventListener('DOMContentLoaded', () => {
         body: params.toString(),
         keepalive: true
       }).catch(() => {});
-    } catch (e) {}
+    } catch (err) {}
   }
 
-  // ---------------- 5. Modal Helpers ----------------
+  // ---------------- 8. Modal Helpers ----------------
   const openModal = (modal) => {
     if (!modal) return;
     modal.classList.add('active');
@@ -332,19 +397,15 @@ document.addEventListener('DOMContentLoaded', () => {
     dismissSuccessBtn.addEventListener('click', () => closeModal(successModal));
   }
 
-  // Close modals on backdrop click
   const detailModal = document.getElementById('projectDetailModal');
   [successModal, detailModal].forEach(modal => {
     if (modal) {
       modal.addEventListener('click', (e) => {
-        if (e.target === modal) {
-          closeModal(modal);
-        }
+        if (e.target === modal) closeModal(modal);
       });
     }
   });
 
-  // Close modals on Escape key
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeModal(successModal);
@@ -352,54 +413,124 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // ---------------- 6. Project Details Modal Content ----------------
+  // ---------------- 9. Project Details Modal Content ----------------
+  const projectData = {
+    aurafit: {
+      title: "Real-Time Virtual Try-On for Fashion E-Commerce",
+      category: "Generative AI · Diffusion Models · IEEE Published",
+      summary: "Designed and trained a diffusion-based image generation model from scratch to transfer garments realistically onto human images, paired with full data preprocessing and training pipelines.",
+      metrics: [
+        { val: "64,000", label: "DressCode Images" },
+        { val: "64 GB · 512px", label: "Dataset Pipeline" },
+        { val: "RTX 3050", label: "Trained From Scratch" }
+      ],
+      features: [
+        "Designed and trained a diffusion-based image generation architecture from scratch for realistic garment transfer onto human subjects.",
+        "Built end-to-end preprocessing and training pipelines for the DressCode fashion dataset (64,000 images, 64 GB, 512 px resolution) on an RTX 3050 GPU.",
+        "Integrated OTTDiffusion from Hugging Face with dual-mode CPU and CUDA/GPU inference optimization for web deployment.",
+        "Published the research paper at IEEE ICISDIKSA 2026 (01/2026)."
+      ],
+      live: "https://aurafit-phi.vercel.app/",
+      repo: "https://github.com/Mugilan-B-2207/VTON",
+      ieee: "https://www.atlantis-press.com/proceedings/icisdiksa-26/126020272",
+      video: "https://drive.google.com/drive/folders/1wWcZCoJnQxDLUptydLU5CVHhfdvvYb5d?usp=drive_link"
+    },
+    vision: {
+      title: "Gender, Age & Emotion Detection System",
+      category: "Deep Learning · Computer Vision",
+      summary: "Multi-task facial attribute detection system powered by ResNet50 transfer learning and trained on the 13 GB UTKFace dataset with custom preprocessing and augmentation.",
+      metrics: [
+        { val: "97.2%", label: "Gender Accuracy" },
+        { val: "84.6%", label: "Age Prediction" },
+        { val: "81.4%", label: "Emotion Recognition" }
+      ],
+      features: [
+        "Built a multi-task ResNet50 transfer learning architecture for simultaneous gender, age bracket, and emotion classification.",
+        "Curated and augmented the UTKFace dataset (13 GB) with normalized facial crops, lighting invariance, and geometric transforms.",
+        "Achieved 97.2% gender classification, 84.6% age prediction, and 81.4% emotion recognition accuracy.",
+        "Integrated OpenCV pipeline for real-time face detection and attribute inference."
+      ],
+      live: null,
+      repo: null,
+      ieee: null,
+      video: null
+    },
+    security: {
+      title: "API Security Assessment",
+      category: "Machine Learning · API Security",
+      summary: "K-Nearest Neighbors (KNN) security classifier engineered to flag potential API vulnerabilities from authentication and encryption metadata and recommend comparable secure profiles.",
+      metrics: [
+        { val: "KNN", label: "Classifier Model" },
+        { val: "Auth & Crypto", label: "Feature Vector" },
+        { val: "Similarity", label: "Risk Matching" }
+      ],
+      features: [
+        "Built a K-Nearest Neighbors classifier to detect latent API security vulnerabilities from authentication methods and encryption techniques.",
+        "Applied structured feature engineering and preprocessing across API configuration attributes.",
+        "Developed similarity-based recommendations surfacing APIs with comparable security profiles to guide remediation."
+      ],
+      live: null,
+      repo: null,
+      ieee: null,
+      video: null
+    },
+    sivionx: {
+      title: "SivionX SaaS Cloud & Flutter Platform",
+      category: "Mobile Engineering · Auth · Automated QA",
+      summary: "Production cross-platform mobile and API engineering delivered in a 2-person team on 2-week release cycles using OpenSpec-based spec-driven development.",
+      metrics: [
+        { val: "20 Screens", label: "Flutter & Dart" },
+        { val: "100+ Tests", label: "Playwright & Robot" },
+        { val: "75%+ Cov.", label: "50+ Bugs Caught" }
+      ],
+      features: [
+        "Built 20 Flutter screens, features, and API integrations using Dart, Riverpod, Dio, and GoRouter.",
+        "Implemented REST API workflows and AWS Cognito authentication across mobile and web surfaces.",
+        "Automated 100+ functional and regression test cases with Playwright and Robot Framework, reaching 75%+ app and API coverage and catching 50+ bugs pre-release.",
+        "Followed OpenSpec-based spec-driven development for predictable 2-week release cycles."
+      ],
+      live: "https://sivionx.in/",
+      repo: null,
+      ieee: null,
+      video: null
+    },
+    wgt: {
+      title: "WGT Corporate Platform (Singapore)",
+      category: "Enterprise Web Engineering · Singapore Client",
+      summary: "End-to-end corporate web platform engineered for Singapore enterprise WGT with modular UI architecture, fast asset delivery, and responsive cross-device workflows.",
+      metrics: [
+        { val: "Singapore", label: "Enterprise Client" },
+        { val: "Responsive", label: "Cross-Device UI" },
+        { val: "Optimized", label: "Fast Page Loads" }
+      ],
+      features: [
+        "Developed modular, cross-device web interfaces tailored to Singapore enterprise requirements.",
+        "Engineered lightweight asset loading and accessible navigation for client service discovery.",
+        "Collaborated with stakeholders to translate business specifications into clean front-end code.",
+        "Maintained clean source architecture on GitHub."
+      ],
+      live: null,
+      repo: "https://github.com/Mugilan-B-2207/WGT",
+      ieee: null,
+      video: null
+    }
+  };
+
   window.openProjectModal = (projectId) => {
     const contentContainer = document.getElementById('projectDetailContent');
-
-    const projectData = {
-      wgt: {
-        title: "WGT Corporate Platform (Singapore)",
-        category: "Enterprise Web Engineering · Singapore Client",
-        summary: "End-to-end web platform engineered for Singapore corporate enterprise WGT, delivering high performance, responsive aesthetics, and global client workflows.",
-        features: [
-          "Developed modular, cross-device web interfaces tailored to Singapore enterprise requirements.",
-          "Engineered lightweight asset loading and SEO optimization for international business accessibility.",
-          "Seamless navigation structure for international logistics and technical solutions showcase.",
-          "Hosted source repository on GitHub with clean branch architecture."
-        ],
-        repo: "https://github.com/Mugilan-B-2207/WGT",
-        ieee: null
-      },
-      vision: {
-        title: "Gender, Age & Emotion Detection Vision Suite",
-        category: "Deep Learning · Computer Vision Research",
-        summary: "Multi-task convolutional neural network leveraging ResNet50 transfer learning to perform simultaneous facial feature extraction and multi-label prediction.",
-        features: [
-          "Achieved 97.2% classification accuracy for Gender Detection.",
-          "Achieved 84.6% accuracy in Age Bracket Classification.",
-          "Achieved 81.4% accuracy across 7 discrete Facial Emotion states.",
-          "Integrated OpenCV pipeline for real-time video feed face alignment and bounding box inference."
-        ],
-        repo: null,
-        ieee: null
-      },
-      security: {
-        title: "API Security Assessment using Machine Learning",
-        category: "Cybersecurity & Predictive AI",
-        summary: "Machine learning classifier designed to audit REST and GraphQL APIs for latent security risks and authorization configuration flaws.",
-        features: [
-          "Trained K-Nearest Neighbors (KNN) algorithm on security token patterns, encryption methods, and authentication headers.",
-          "Automated vulnerability scoring and similarity clustering with known vulnerable API schemas.",
-          "Engineered domain-specific feature extractors for high recall anomaly detection.",
-          "Delivered actionable remediation recommendations for developer teams."
-        ],
-        repo: null,
-        ieee: null
-      }
-    };
-
     const data = projectData[projectId];
     if (!data || !contentContainer) return;
+
+    const metricsHtml = data.metrics
+      ? `<div class="modal-metrics-grid">
+          ${data.metrics.map(m => `
+            <div class="modal-metric-box">
+              <span class="modal-metric-val">${m.val}</span>
+              <span class="modal-metric-label">${m.label}</span>
+            </div>
+          `).join('')}
+        </div>`
+      : '';
 
     contentContainer.innerHTML = `
       <div class="project-modal-header">
@@ -407,27 +538,32 @@ document.addEventListener('DOMContentLoaded', () => {
         <h2 class="project-modal-title">${data.title}</h2>
       </div>
       <div class="project-modal-body">
+        ${metricsHtml}
         <p class="modal-summary">${data.summary}</p>
-        
         <h4 class="modal-subheading"><i class="fa-solid fa-list-check"></i> Key Engineering Highlights</h4>
         <ul class="modal-list">
           ${data.features.map(f => `<li>${f}</li>`).join('')}
         </ul>
-
-        <div class="modal-actions" style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-          ${data.repo ? `<a href="${data.repo}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm"><i class="fa-brands fa-github"></i> View GitHub Repo</a>` : ''}
-          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('projectDetailModal').classList.remove('active'); document.body.style.overflow='';">Close Details</button>
+        <div class="modal-actions" style="margin-top: 2rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          ${data.live ? `<a href="${data.live}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Site</a>` : ''}
+          ${data.repo ? `<a href="${data.repo}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm"><i class="fa-brands fa-github"></i> GitHub Repo</a>` : ''}
+          ${data.ieee ? `<a href="${data.ieee}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm"><i class="fa-solid fa-scroll"></i> IEEE Paper</a>` : ''}
+          ${data.video ? `<a href="${data.video}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm"><i class="fa-solid fa-play"></i> Demo Video</a>` : ''}
+          <button class="btn btn-secondary btn-sm" id="closeModalActionBtn">Close</button>
         </div>
       </div>
     `;
+
+    const closeActionBtn = document.getElementById('closeModalActionBtn');
+    if (closeActionBtn) {
+      closeActionBtn.addEventListener('click', () => closeModal(detailModal));
+    }
 
     openModal(detailModal);
   };
 
   const closeDetailBtn = document.getElementById('closeDetailModal');
   if (closeDetailBtn && detailModal) {
-    closeDetailBtn.addEventListener('click', () => {
-      closeModal(detailModal);
-    });
+    closeDetailBtn.addEventListener('click', () => closeModal(detailModal));
   }
 });

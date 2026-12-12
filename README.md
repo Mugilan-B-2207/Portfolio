@@ -1,25 +1,28 @@
 # Mugilan B - AI & Full-Stack Portfolio
 
-Professional portfolio website for **Mugilan B** (AI & Data Science Engineer · Full-Stack & UI/UX Developer).
+Professional portfolio website for **Mugilan B** (AI/ML Engineer · Generative AI · Computer Vision · Deep Learning · Full-Stack Systems).
 
-🔗 **Live Portfolio**: [https://mugilan-portfolio-puce.vercel.app/](https://mugilan-portfolio-puce.vercel.app/)  
-📄 **Resume**: [Google Drive View](https://drive.google.com/file/d/1ctEjoKWrFDOOMHseQ03duVYslHH9eiui/view?usp=sharing)  
+🔗 **Live Portfolio**: [https://mugilan-b-portfolio.vercel.app/](https://mugilan-b-portfolio.vercel.app/)  
+📄 **Resume**: [assets/Mugilan_B_Resume.pdf](assets/Mugilan_B_Resume.pdf)  
 🔬 **IEEE Published Research**: [Atlantis Press / IEEE ICISDIKSA-2026](https://www.atlantis-press.com/proceedings/icisdiksa-26/126020272)
 
 ---
 
 ## 🌟 Features & Highlights
 
-- **Dark & Light Mode Engine**: High-contrast, dark obsidian minimalist aesthetic with instant Sun/Moon theme switcher and persistent storage.
-- **Dynamic Projects Showcase**:
-  - **AuraFit Virtual Try-On (VTON)**: Diffusion model integration with Hugging Face OTTDiffusion ([Live App](https://aurafit-phi.vercel.app/) | [GitHub](https://github.com/Mugilan-B-2207/VTON) | [Demo Video](https://drive.google.com/drive/folders/1wWcZCoJnQxDLUptydLU5CVHhfdvvYb5d?usp=drive_link)).
-  - **WGT Corporate Platform (Singapore)**: Enterprise web engineering ([GitHub](https://github.com/Mugilan-B-2207/WGT)).
-  - **SivionX SaaS Platform**: Backend & Flutter integration ([Live Site](https://sivionx.in/)).
-  - **Vision & Security AI Suites**: Multi-task ResNet50 and KNN API security vulnerability classification.
-- **Experience Timeline**: SivionX Technologies, Vikas Solutions Singapore, HeroCore USA, and CISC Leadership.
+- **Dark & Light Mode Engine**: High-contrast Obsidian Tech dark mode and Clean Slate light mode with persistent storage.
+- **Executive Impact & Credentials**: Quantified metrics strip, IEEE ICISDIKSA 2026 publication spotlight, and academic credentials (B.Tech AI & DS CGPA 8.49, Class XII 80% PCM-CS).
+- **Filterable Technical Skills Matrix**: Six core domains covering Generative AI, Deep Learning, Computer Vision, Machine Learning, Programming Languages, and Data & Engineering Tools.
+- **Dynamic Projects Showcase & Architecture Modals**:
+  - **Real-Time Virtual Try-On (AuraFit / VTON)**: Custom diffusion model trained on DressCode (64,000 images, 64 GB, 512px) on RTX 3050 ([Live App](https://aurafit-phi.vercel.app/) | [GitHub](https://github.com/Mugilan-B-2207/VTON) | [Demo Video](https://drive.google.com/drive/folders/1wWcZCoJnQxDLUptydLU5CVHhfdvvYb5d?usp=drive_link)).
+  - **Gender, Age & Emotion Detection**: Multi-task ResNet50 on UTKFace (13 GB) achieving 97.2% gender, 84.6% age, and 81.4% emotion accuracy.
+  - **API Security Assessment**: KNN vulnerability classifier with similarity-based security profile recommendations.
+  - **SivionX SaaS Cloud & Flutter Platform**: 20 Flutter screens, AWS Cognito, OpenSpec, and 100+ Playwright/Robot Framework tests (75%+ coverage, 50+ bugs caught) ([Live Site](https://sivionx.in/)).
+  - **WGT Corporate Platform (Singapore)**: Responsive enterprise web platform ([GitHub](https://github.com/Mugilan-B-2207/WGT)).
+- **Experience & Leadership Timeline**: SivionX Technologies (07/2026–12/2026), Vikas Solutions Singapore (04/2026–06/2026), HeroCore LLC USA (01/2025–07/2025), Crescent Placement Cell (30+ drives, 400+ students), and CISC Leadership (₹3.2L budget, 25+ sponsors, +30% participation).
 - **Interactive Contact Engine**:
-  - Real-time form validation.
-  - Universal dual-dispatch sync directly to [Google Sheet](https://docs.google.com/spreadsheets/d/1kQKqPTAS1GSBcqy8FmNwwBKtD-JCjWM-BPuyWN3Vnfg/edit).
+  - Direct contact sidebar with one-click copy-to-clipboard for email & phone.
+  - Real-time form validation and dual-dispatch sync to [Google Sheet](https://docs.google.com/spreadsheets/d/1kQKqPTAS1GSBcqy8FmNwwBKtD-JCjWM-BPuyWN3Vnfg/edit).
   - Native system app picker integration for Direct Calls (`tel:`) and Email (`mailto:`).
 
 ---
@@ -71,6 +74,7 @@ The portfolio is designed to evolve alongside my AI, software engineering, and f
 
 ```text
 ├── assets/
+│   ├── Mugilan_B_Resume.pdf
 │   ├── icon.jpg
 │   ├── mugilan_portrait.jpg
 │   ├── aurafit_preview.jpg
@@ -115,7 +119,7 @@ http://localhost:8080
 The portfolio is deployed using **Vercel**.
 
 🔗 **Live Website:**  
-https://mugilan-portfolio-puce.vercel.app/
+https://mugilan-b-portfolio.vercel.app/
 
 The project can also be deployed through **GitHub Pages** or **Vercel**.
 
